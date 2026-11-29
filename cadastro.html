@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Cadastro | Chavosos</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@500;800&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="cadastro.css">
+ <link rel="shortcut icon" href="https://i.ibb.co/v6gR0nK6/b39821c4-3bb3-446b-aa6b-52aa2036d5d3.jpg">
+</head>
+<body>
+ <nav>
+ <a href="index.html" aria-label="Voltar para a home"><img src="https://i.ibb.co/d4h2Lq0N/9610c459-8c6d-4339-8e50-c8771daaadaf.jpg" alt="Ícone da logo da empresa" class="avatar"></a>
+ <div class="links">
+ <a href="index.html#home">Home</a>
+ <a href="index.html#sobre">Sobre</a>
+ <a href="index.html#problema">Problema</a>
+ <a href="index.html#produto">Produto</a>
+ <a href="index.html#equipe">Equipe</a>
+ <a href="index.html#contato">Contato</a>
+ </div>
+ <a href="cadastro.html" class="perfil-link" title="Cadastro / Entrar" aria-label="Ir para o cadastro"><img src="https://thumbs.dreamstime.com/b/vetor-de-%C3%ADcone-perfil-do-avatar-padr%C3%A3o-foto-usu%C3%A1rio-m%C3%ADdia-social-183042379.jpg" alt="Foto de perfil" class="avatar"></a>
+ </nav>
+
+ <main>
+ <section class="secao" id="cadastro">
+ <h2>Cadastro</h2>
+ <p class="cadastro-intro">Cadastre-se para testar o simulador em primeira mão e receber as novidades da CHAVOSOS.</p>
+ <form class="form-cadastro" action="cadastro-concluido.html" method="get">
+ <label>Nome completo
+ <input type="text" name="nome" placeholder="Seu nome" required>
+ </label>
+ <label>E-mail
+ <input type="email" name="email" placeholder="voce@email.com" required>
+ </label>
+ <label>Telefone <em>(opcional)</em>
+ <input type="tel" name="telefone" placeholder="(91) 90000-0000">
+ </label>
+ <label>Sobre o que você mais fica indeciso?
+ <select name="interesse" required>
+ <option value="" disabled selected>Escolha uma opção</option>
+ <option>O que comer</option>
+ <option>O que assistir</option>
+ <option>O que jogar</option>
+ <option>O que fazer no fim de semana</option>
+ <option>Outro</option>
+ </select>
+ </label>
+ <label class="aceite">
+ <input type="checkbox" name="aceite" required>
+ <span>Aceito receber novidades da CHAVOSOS por e-mail.</span>
+ </label>
+ <a class="botao" href="cadastro-concluido.html">Quero me cadastrar</a>
+ </form>
+ </section>
+
+ <footer class="footer-final">
+ <p>© 2026 CHAVOSOS. Todos os direitos reservados.</p>
+ </footer>
+ </main>
+
+ <a class="whatsapp" href="https://wa.me/559136772384" target="_blank" aria-label="WhatsApp">
+ <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/whatsapp.svg" alt="WhatsApp">
+ </a>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Decisões de Cara ou Coroa Extremo</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #9B1D1D, #AFD9FF);
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 16px;
+        }
+        .container {
+            background: rgba(0, 0, 0, 0.599);
+            padding: 28px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        h1 {
+            font-size: 1.5rem;
+            text-align: center;
+            margin-top: 0;
+            color: #ffffff;
+        }
+        p.subtitulo {
+            text-align: center;
+            color: #ffffff;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #6e1212;
+            background: #ffffffc4;
+            color: #000000;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        input:focus {
+            outline: none;
+            border-color: #9B1D1D;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.1s, opacity 0.2s;
+        }
+        button:active { transform: scale(0.98); }
+        .btn-secundario {
+            background:linear-gradient(90deg, #d15959, #9B1D1D);;
+            color: #e0e0ff;
+        }
+        .btn-principal {
+            background: linear-gradient(90deg, #AFD9FF, #4892d8);
+            color: #fff;
+            margin-top: 16px;
+        }
+        #simulacao-box {
+            display: none;
+            margin-top: 22px;
+            text-align: center;
+        }
+        .barra-fundo {
+            width: 100%;
+            height: 8px;
+            background: #141428;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+        .barra-progresso {
+            width: 0%;
+            height: 100%;
+            background: #AFD9FF;
+            transition: width 0.5s ease;
+        }
+        #texto-etapa {
+            color: #f45050;
+            font-size: 0.95rem;
+            min-height: 24px;
+        }
+        #resultado-box {
+            display: none;
+            margin-top: 22px;
+            padding: 18px;
+            background: #9b1d1d8a;
+            border: 1px solid #000000;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .resultado-titulo {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #4892d8;
+            margin-bottom: 8px;
+        }
+        #texto-resultado {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1> Cara ou Coroa Extremo!</h1>
+    <p class="subtitulo">Adicione pelo menos 2 opções para iniciar a simulação quântica</p>
+
+    <div id="campos-opcoes">
+        <input type="text" class="campo-opcao" placeholder="Adicione sua opção 1">
+        <input type="text" class="campo-opcao" placeholder="Adicione sua opção 2">
+    </div>
+
+    <button class="btn-secundario" onclick="adicionarOpcao()">+ Adicionar outra opção</button>
+    <button class="btn-principal" onclick="iniciarSimulacao()">Inicializar Simulação</button>
+
+    <div id="simulacao-box">
+        <div class="barra-fundo"><div class="barra-progresso" id="barra"></div></div>
+        <div id="texto-etapa">Preparando...</div>
+    </div>
+
+    <div id="resultado-box">
+        <div class="resultado-titulo">Simulação Finalizada</div>
+        <div id="texto-resultado"></div>
+    </div>
+</div>
+
+<script src="motor.js"></script>
+<script>
+    function adicionarOpcao() {
+        const container = document.getElementById('campos-opcoes');
+        const total = container.children.length + 1;
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'campo-opcao';
+        input.placeholder = `Adicione sua opção ${total}`;
+        container.appendChild(input);
+    }
+
+    function iniciarSimulacao() {
+        const inputs = document.querySelectorAll('.campo-opcao');
+        const opcoes = Array.from(inputs).map(i => i.value.trim()).filter(v => v !== "");
+
+        if (opcoes.length < 2) {
+            alert("Você precisa adicionar pelo menos 2 opções!");
+            return;
+        }
+
+        const simBox = document.getElementById('simulacao-box');
+        const resBox = document.getElementById('resultado-box');
+        const textoEtapa = document.getElementById('texto-etapa');
+        const barra = document.getElementById('barra');
+
+        resBox.style.display = 'none';
+        simBox.style.display = 'block';
+
+        const etapas = [
+            { texto: "Preparando...", progresso: "20%", tempo: 1500 },
+            { texto: "Criando superposição de possibilidades...", progresso: "45%", tempo: 2000 },
+            { texto: "Realizando cálculos quânticos...", progresso: "70%", tempo: 2000 },
+            { texto: "Analisando amplitudes probabilísticas...", progresso: "90%", tempo: 1500 },
+            { texto: "Processamento quântico concluído!", progresso: "100%", tempo: 1000 }
+        ];
+
+        let indice = 0;
+
+        function rodarEtapa() {
+            if (indice < etapas.length) {
+                textoEtapa.innerText = etapas[indice].texto;
+                barra.style.width = etapas[indice].progresso;
+                const espera = etapas[indice].tempo;
+                indice++;
+                setTimeout(rodarEtapa, espera);
+            } else {
+                finalizarComCpp(opcoes);
+            }
+        }
+
+        rodarEtapa();
+    }
+
+    function finalizarComCpp(opcoes) {
+        const retornoCpp = Module.ccall(
+            'executar_sorteio',
+            'string',
+            ['number'],
+            [opcoes.length]
+        );
+
+        document.getElementById('simulacao-box').style.display = 'none';
+        const resBox = document.getElementById('resultado-box');
+        const textoRes = document.getElementById('texto-resultado');
+        resBox.style.display = 'block';
+
+        if (retornoCpp.startsWith("OPCAO:")) {
+            const indiceEscolhido = parseInt(retornoCpp.split(":")[1]);
+            textoRes.innerText = "Nossa escolha é: " + opcoes[indiceEscolhido];
+        } else {
+            textoRes.innerText = retornoCpp;
+        }
+    }
+</script>
+
+</body>
+</html>
